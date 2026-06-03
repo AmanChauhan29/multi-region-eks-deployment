@@ -1,6 +1,4 @@
-locals {
-  region = "ap-south-1"
-}
+
 resource "aws_eks_cluster" "main" {
   name = "${var.cluster_name}-cluster"
 
@@ -8,7 +6,7 @@ resource "aws_eks_cluster" "main" {
     authentication_mode                         = "API"
     bootstrap_cluster_creator_admin_permissions = true
   }
-
+  # enable_irsa = var.enable_irsa
   role_arn = aws_iam_role.cluster.arn
   version  = var.eks_version
 

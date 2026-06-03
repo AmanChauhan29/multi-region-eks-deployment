@@ -61,3 +61,8 @@ variable "worker_instance_type" {
   type        = string
   default     = "t3.medium"
 }
+# variable "enable_irsa" {
+#   description = "Enable IAM Roles for Service Accounts (IRSA)"
+#   type        = bool
+#   default     = true
+# }
