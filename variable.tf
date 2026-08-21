@@ -66,3 +66,8 @@ variable "worker_instance_type" {
 #   type        = bool
 #   default     = true
 # }
+
+variable "user_admin_arn" {
+  description = "ARN of the IAM user or role to be granted admin access to the EKS cluster"
+  type        = string
+}

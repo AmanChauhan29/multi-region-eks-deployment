@@ -5,7 +5,7 @@ variable "cluster_name" {
 variable "eks_version" {
   description = "EKS version to use for the cluster"
   type        = string
-  default     = "1.34"
+  default     = "1.35"
 }
 variable "subnet_ids" {
   description = "List of subnet IDs for the EKS cluster"
@@ -20,3 +20,7 @@ variable "worker_instance_type" {
 #   description = "Enable IAM Roles for Service Accounts (IRSA)"
 #   type        = bool
 # }
+variable "user_admin_arn" {
+  description = "ARN of the IAM user or role to be granted admin access to the EKS cluster"
+  type        = string
+}

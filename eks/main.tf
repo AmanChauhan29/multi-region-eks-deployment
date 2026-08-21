@@ -4,7 +4,7 @@ resource "aws_eks_cluster" "main" {
 
   access_config {
     authentication_mode                         = "API"
-    bootstrap_cluster_creator_admin_permissions = true
+    # bootstrap_cluster_creator_admin_permissions = true
   }
   # enable_irsa = var.enable_irsa
   role_arn = aws_iam_role.cluster.arn
@@ -100,18 +100,17 @@ resource "aws_eks_node_group" "worker_nodes" {
   ]
 }
 #Below code is used to give access to any user who required to access the cluster and perform any operation on the cluster.
-# resource "aws_eks_access_entry" "dev_user" {
-#   cluster_name  = aws_eks_cluster.main.name
-#   principal_arn = "arn:aws:iam::123456789012:user/aman-devops"
-#   type          = "STANDARD"
-# }
+resource "aws_eks_access_entry" "admin_user" {
+  cluster_name  = aws_eks_cluster.main.name
+  principal_arn = var.user_admin_arn
+  type          = "STANDARD"
+}
 
-# resource "aws_eks_access_policy_association" "rahul_admin" {
-#   cluster_name  = "prod-cluster"
-#   policy_arn    = "arn:aws:eks::aws:cluster-access-policy/AmazonEKSClusterAdminPolicy"
-#   principal_arn = "arn:aws:iam::123456789012:user/aman-devops"
-
-#   access_scope {
-#     type = "cluster" # Poore cluster ka access, ya fir namespace level par restrict kar sakte ho
-#   }
-# }
+resource "aws_eks_access_policy_association" "rahul_admin" {
+  cluster_name  = aws_eks_cluster.main.name
+  policy_arn    = "arn:aws:eks::aws:cluster-access-policy/AmazonEKSClusterAdminPolicy"
+  principal_arn = var.user_admin_arn
+  access_scope {
+    type = "cluster" # Poore cluster ka access, ya fir namespace level par restrict kar sakte ho
+  }
+}

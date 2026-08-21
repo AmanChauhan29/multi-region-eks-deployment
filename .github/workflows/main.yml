@@ -1,7 +1,15 @@
-name: Test AWS OIDC Connection
+name: EKS Deployment and Destroy Workflow
 
 on:
   workflow_dispatch: # Allows you to trigger this manually from the GitHub Actions tab
+    inputs:
+        action:
+            description: 'Choose an action to perform'
+            required: true
+            default: 'validate-aws-connection'
+            type: choice
+            options:
+                - terraform-destroy
   push:
     branches:
       - main       # Triggers on code push to main
@@ -17,6 +25,12 @@ jobs:
       - name: Checkout repository code
         uses: actions/checkout@v4
 
+        # 2. Setup Terraform CLI
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.8.0
+
       - name: Authenticate to AWS via OIDC
         uses: aws-actions/configure-aws-credentials@v4
         with:
@@ -27,3 +41,31 @@ jobs:
         run: |
           echo "Testing AWS Connection..."
           aws sts get-caller-identity
+
+    # 3. Check Terraform code formatting
+      - name: Terraform Format Check
+        id: fmt
+        run: terraform fmt -check
+
+    # 4. Initialize Terraform (downloads providers and modules)
+      - name: Terraform Init
+        id: init
+        run: terraform init
+
+    # 5. Validate configuration syntax
+      - name: Terraform Validate
+        id: validate
+        run: terraform validate -no-color
+
+      - name: Terraform Plan
+        id: plan
+        run: terraform plan -no-color -input=false
+
+    # 8. Apply changes (Runs ONLY on merge/push to 'main')
+      - name: Terraform Apply
+        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+        run: terraform apply -auto-approve -input=false
+    # Run Destroy only when triggered manually via workflow dispatch with the destroy action 
+      - name: Terraform Destroy
+        if: github.event_name == 'workflow_dispatch' && inputs.action == 'destroy'
+        run: terraform destroy -auto-approve -input=false

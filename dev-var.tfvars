@@ -1,0 +1,1 @@
+user_admin_arn = "arn:aws:iam::778031418833:user/amanchauhan"

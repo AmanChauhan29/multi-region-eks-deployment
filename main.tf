@@ -11,4 +11,5 @@ module "eks" {
   subnet_ids           = values(module.vpc.private_subnets)[*].id
   worker_instance_type = var.worker_instance_type
   eks_version          = var.eks_version
+  user_admin_arn       = var.user_admin_arn
 }
