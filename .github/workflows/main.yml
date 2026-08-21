@@ -20,7 +20,7 @@ jobs:
       - name: Authenticate to AWS via OIDC
         uses: aws-actions/configure-aws-credentials@v4
         with:
-          role-to-assume: arn:aws:iam::778031418833:role/assesment-role # Replace with your Role ARN
+          role-to-assume: arn:aws:iam::778031418833:role/assessment-role # Replace with your Role ARN
           aws-region: ap-south-1                                      # Replace with your AWS Region
 
       - name: Validate AWS Credentials
